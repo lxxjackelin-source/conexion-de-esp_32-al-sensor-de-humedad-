@@ -1,0 +1,27 @@
+import network
+import socket
+import time
+import dht
+from machine import Pin
+
+
+SSID = "LJ_ML"
+PASSWORD = "0303146815"
+
+
+HOSTNAME = "SensorDTH11"
+
+
+sensor = dht.DHT11(Pin(14))
+
+
+sta = network.WLAN(network.STA_IF)
+sta.active(True)
+sta.config(dhcp_hostname=HOSTNAME)
+sta.connect(SSID, '0303146815')
+
+print(" Conectado al AP...")
+while not sta.isconnected():
+    time.sleep(1)
+    print("Conectado al AP")
+    print("IP asignada:", sta.ifconfig()[0])
